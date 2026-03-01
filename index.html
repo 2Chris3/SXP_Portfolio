@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio — Creative Designer</title>
+
+    <!-- ═══════════════════════════════════════
+       GOOGLE FONTS
+       Clash Display = créative/display
+       Space Mono   = tech/code
+  ═══════════════════════════════════════ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* ═══════════════════════════════════════════════════════════════
+       ROOT VARIABLES  (équivalent partiel SCSS :root map)
+    ═══════════════════════════════════════════════════════════════ */
+        :root {
+            /* — Couleurs primaires — */
+            --clr-orange: #FF6B2B;
+            --clr-pink: #FF3EA5;
+            /* — Couleur secondaire — */
+            --clr-violet: #9B5DE5;
+            /* — Fond — */
+            --clr-bg: #0D0A1A;
+            --clr-bg-deep: #080612;
+            --clr-bg-card: rgba(13, 10, 26, 0.55);
+            /* — Accents — */
+            --clr-green: #00FF7F;
+            --clr-yellow: #FFFF00;
+            /* — Quasi-blanc — */
+            --clr-light: #F5F0FF;
+            /* — Gradients récurrents — */
+            --grad-primary: linear-gradient(135deg, var(--clr-orange), var(--clr-pink));
+            --grad-glow: linear-gradient(135deg, var(--clr-violet), var(--clr-pink));
+            --grad-accent: linear-gradient(90deg, var(--clr-green), var(--clr-yellow));
+
+            /* — Typographies — */
+            --font-display: 'Syne', sans-serif;
+            --font-mono: 'Space Mono', monospace;
+            --font-body: 'DM Sans', sans-serif;
+
+            /* — Espacements (base 4px) — */
+            --sp-1: 4px;
+            --sp-2: 8px;
+            --sp-3: 12px;
+            --sp-4: 16px;
+            --sp-5: 24px;
+            --sp-6: 32px;
+            --sp-7: 48px;
+            --sp-8: 64px;
+            --sp-9: 96px;
+            --sp-10: 128px;
+
+            /* — Grid 12 colonnes — */
+            --grid-cols: 12;
+            --grid-gap: 24px;
+            --grid-margin: 32px;
+
+            /* — Border-radius — */
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 40px;
+
+            /* — Glassmorphisme — */
+            --glass-bg: rgba(155, 93, 229, 0.08);
+            --glass-border: rgba(255, 62, 165, 0.25);
+            --glass-blur: blur(18px);
+
+            /* — Transitions — */
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --dur-fast: 0.2s;
+            --dur-mid: 0.4s;
+            --dur-slow: 0.8s;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════════════════════════════ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            cursor: none;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--clr-bg);
+            color: var(--clr-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+       CURSEUR ÉTOILE 4 POINTES
+    ═══════════════════════════════════════════════════════════════ */
+        .cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 28px;
+            height: 28px;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform var(--dur-fast) var(--ease-out);
+        }
+
+        .cursor__star {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            animation: starTwinkle 2s ease-in-out infinite;
+        }
+
+        /* Étoile 4 pointes via clip-path (deux carrés pivotés) */
+        .cursor__star::before,
+        .cursor__star::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--grad-primary);
+        }
+
+        .cursor__star::before {
+            clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
+        }
+
+        .cursor__star::after {
+            clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
+            background: var(--grad-glow);
+            opacity: 0;
+            transform: scale(1.5);
+            animation: starGlow 2s ease-in-out infinite;
+        }
+
+        .cursor--hover .cursor__star {
+            transform: scale(1.6);
+        }
+
+        @keyframes starTwinkle {
+
+            0%,
+            100% {
+                transform: rotate(0deg) scale(1);
+                opacity: 1;
+            }
+
+            25% {
+                transform: rotate(22.5deg) scale(1.1);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: rotate(0deg) scale(0.9);
+                opacity: 1;
+            }
+
+            75% {
+                transform: rotate(-22.5deg) scale(1.15);
+                opacity: 0.85;
+            }
+        }
+
+        @keyframes starGlow {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(1.5);
+            }
+
+            50% {
+                opacity: 0.4;
+                transform: scale(2);
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+       FOND ÉTOILÉ / GALAXY CANVAS
+    ═══════════════════════════════════════════════════════════════ */
+        #galaxy-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+       LAYOUT GLOBAL
+    ═══════════════════════════════════════════════════════════════ */
+        .container {
+            width: 100%;
+            padding-inline: var(--grid-margin);
+            max-width: 1440px;
+            margin-inline: auto;
+        }
+
+        /* Grid 12 colonnes utilitaire */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(var(--grid-cols), 1fr);
+            gap: var(--grid-gap);
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+       NAVIGATION
+    ═══════════════════════════════════════════════════════════════ */
+        .nav {
+            position: fixed;
+            top: var(--sp-5);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            width: calc(100% - var(--grid-margin) * 2);
+            max-width: 900px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-radius: var(--radius-xl);
+            padding: var(--sp-3) var(--sp-6);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Ligne décorative top de la nav */
+        .nav::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20%;
+            right: 20%;
+            height: 1px;
+            background: var(--grad-primary);
+            border-radius: 99px;
+            opacity: 0.6;
+        }
+
+        .nav__logo {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 800;
+            background: var(--grad-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        .nav__links {
+            display: flex;
+            gap: var(--sp-6);
+            list-style: none;
+        }
+
+        .nav__links a {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--clr-light);
+            text-decoration: none;
+            opacity: 0.7;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: opacity var(--dur-fast), color var(--dur-fast);
+            position: relative;
+        }
+
+        /* Soulignement animé sur les liens nav */
+        .nav__links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--grad-primary);
+            transition: width var(--dur-mid) var(--ease-out);
+        }
+
+        .nav__links a:hover {
+            opacity: 1;
+        }
+
+        .nav__links a:hover::after {
+            width: 100%;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+       SECTION HERO
+    ═══════════════════════════════════════════════════════════════ */
+        .hero {
+            position: relative;
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* Orbes de fond flottantes */
+        .hero::before,
+        .hero::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        .hero::before {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 107, 43, 0.25), transparent 70%);
+            top: -150px;
+            right: -100px;
+            animation: orbeFloat 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 62, 165, 0.2), transparent 70%);
+            bottom: -100px;
+            left: -100px;
+            animation: orbeFloat 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes orbeFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(30px, -40px) scale(1.05);
+            }
+        }
+
+        .hero__inner {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: var(--grid-gap);
+            align-items: center;
+            padding-top: 100px;
+        }
+
+        .hero__text {
+            grid-column: 1 / 8;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Badge "available for work" */
+        .hero__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--sp-2);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: var(--glass-blur);
+            border-radius: 99px;
+            padding: var(--sp-2) var(--sp-4);
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--clr-green);
+            margin-bottom: var(--sp-6);
+            animation: fadeSlideUp 0.8s var(--ease-out) 0.2s both;
+        }
+
+        /* Point pulsant */
+        .hero__badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--clr-green);
+            animation: pulse 2s ease-in-out infinite;
+            box-shadow: 0 0 8px var(--clr-green);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.5);
+                opacity: 0.5;
+            }
+        }
+
+        .hero__title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 7vw, 7rem);
+            font-weight: 800;
+            line-height: 0.95;
+            letter-spacing: -0.04em;
+            margin-bottom: var(--sp-5);
+            animation: fadeSlideUp 0.8s var(--ease-out) 0.4s both;
+        }
+
+        /* Span gradient sur partie du titre */
+        .hero__title [data-gradient] {
+            background: var(--grad-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+
+        .hero__title [data-outline] {
+            -webkit-text-stroke: 2px var(--clr-pink);
+            color: transparent;
+            display: block;
+        }
+
+        .hero__sub {
+            font-family: var(--font-body);
+            font-size: 1.05rem;
+            font-weight: 300;
+            color: rgba(245, 240, 255, 0.65);
+            max-width: 480px;
+            margin-bottom: var(--sp-7);
+            animation: fadeSlideUp 0.8s var(--ease-out) 0.6s both;
+            font-style: italic;
+        }
+
+        .hero__cta {
+            display: flex;
+            gap: var(--sp-4);
+            flex-wrap: wrap;
+            animation: fadeSlideUp 0.8s var(--ease-out) 0.8s both;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+       BOUTONS — BEM + sélecteurs composés
+    ═══════════════════════════════════════════════════════════════ */
+        [class*="btn"] {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: none;
+            border-radius: 99px;
+            padding: var(--sp-3) var(--sp-6);
+            cursor: none;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--sp-2);
+            transition: transform var(--dur-fast) var(--ease-spring),
+                box-shadow var(--dur-fast) var(--ease-out);
+            position: relative;
+            overflow: hidden;
+        }
+
+        [class*="btn"]:hover {
+            transform: translateY(-2px) scale(1.03);
+        }
+
+        [class*="btn"]:active {
+            transform: scale(0.97);
+        }
+
+        /* Bouton primaire */
+        .btn--primary {
+            background: var(--grad-primary);
+            color: var(--clr-bg);
+            font-weight: 700;
+            box-shadow: 0 4px 24px rgba(255, 107, 43, 0.4);
+        }
+
+        .btn--primary:hover {
+            box-shadow: 0 8px 36px rgba(255, 62, 165, 0.5);
+        }
+
+        /* Bouton outline */
+        .btn--outline {
+            background: transparent;
+            color: var(--clr-light);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: var(--glass-blur);
+        }
+
+        .btn--outline::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--grad-primary);
+            opacity: 0;
+            transition: opacity var(--dur-fast);
+            border-radius: inherit;
+        }
+
+        .btn--outline:hover::after {
+            opacity: 0.12;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+       HERO VISUAL (droite)
+    ═══════════════════════════════════════════════════════════════ */
+        .hero__visual {
+            grid-column: 8 / 13;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 500px;
+            animation: fadeSlideUp 1s var(--ease-out) 0.5s both;
+        }
+
+        /* Globe central glassmorphisme */
+        .hero__globe {
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%,
+                    rgba(255, 107, 43, 0.2),
+                    rgba(255, 62, 165, 0.15),
+                    rgba(155, 93, 229, 0.1),
+                    rgba(13, 10, 26, 0.3));
+            border: 1px solid rgba(255, 62, 165, 0.3);
+            backdrop-filter: blur(24px);
+            box-shadow:
+                0 0 60px rgba(255, 107, 43, 0.15),
+                0 0 120px rgba(255, 62, 165, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            animation: globeRotate 20s linear infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Anneau orbitant */
+        .hero__globe::before {
+            content: '';
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 107, 43, 0.2);
+            border-top-color: var(--clr-orange);
+            border-bottom-color: transparent;
+            animation: orbitSpin 6s linear infinite;
+        }
+
+        .hero__globe::after {
+            content: '';
+            position: absolute;
+            width: 140%;
+            height: 60%;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 62, 165, 0.15);
+            border-right-color: var(--clr-pink);
+            border-left-color: transparent;
+            animation: orbitSpin2 9s linear infinite reverse;
+        }
+
+        @keyframes globeRotate {
+            from {
+                box-shadow: 0 0 60px rgba(255, 107, 43, 0.15), 0 0 120px rgba(255, 62, 165, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            }
+
+            50% {
+                box-shadow: 0 0 80px rgba(255, 62, 165, 0.2), 0 0 140px rgba(155, 93, 229, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            }
+
+            to {
+                box-shadow: 0 0 60px rgba(255, 107, 43, 0.15), 0 0 120px rgba(255, 62, 165, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            }
+        }
+
+        @keyframes orbitSpin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes orbitSpin2 {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Texte dans le globe */
+        .hero__globe-text {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 800;
+            text-align: center;
+            line-height: 1.3;
+            background: var(--grad-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            z-index: 1;
+            letter-spacing: 0.05em;
+        }
+
+        /* Petites planètes orbitant */
+        .hero__planet {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero__planet:nth-child(2) {
+            width: 14px;
+            height: 14px;
+            background: var(--clr-orange);
+            box-shadow: 0 0 12px var(--clr-orange);
+            top: 8%;
+            left: 65%;
+            animation: planetOrbit1 5s linear infinite;
+        }
+
+        .hero__planet:nth-child(3) {
+            width: 10px;
+            height: 10px;
+            background: var(--clr-green);
+            box-shadow: 0 0 10px var(--clr-green);
+            bottom: 10%;
+            right: 5%;
+            animation: planetOrbit2 7s linear infinite reverse;
+        }
+
+        .hero__planet:nth-child(4) {
+            width: 8px;
+            height: 8px;
+            background: var(--clr-pink);
+            box-shadow: 0 0 8px var(--clr-pink);
+            top: 50%;
+            left: 0%;
+            animation: planetOrbit3 4s linear infinite;
+        }
+
+        @keyframes planetOrbit1 {
+            0% {
+                transform: rotate(0deg) translateX(200px) rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg) translateX(200px) rotate(-360deg);
+            }
+        }
+
+        @keyframes planetOrbit2 {
+            0% {
+                transform: rotate(0deg) translateX(220px) rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg) translateX(220px) rotate(-360deg);
+            }
+        }
+
+        @keyframes planetOrbit3 {
+            0% {
+                transform: rotate(0deg) translateX(180px) rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg) translateX(180px) rotate(-360deg);
+            }
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+       SECTIONS COMMUNES
+    ═══════════════════════════════════════════════════════════════ */
+        .section {
+            position: relative;
+            z-index: 1;
+            padding-block: var(--sp-10);
+        }
+
+        /* Séparateur dégradé entre sections */
+        .section+.section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: var(--grid-margin);
+            right: var(--grid-margin);
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--clr-violet), var(--clr-pink), transparent);
+        }
+
+        /* En-tête de section */
+        .section__header {
+            grid-column: 1 / -1;
+            margin-bottom: var(--sp-8);
+            display: flex;
+            align-items: baseline;
+            gap: var(--sp-5);
+        }
+
+        .section__label {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--clr-pink);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            opacity: 0.8;
+            white-space: nowrap;
+        }
+
+        .section__title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1;
+        }
+
+        .section__title [data-highlight] {
+            background: var(--grad-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Ligne décorative après le label */
+        .section__header::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--glass-border), transparent);
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+       SECTION CRÉATIONS
+    ═══════════════════════════════════════════════════════════════ */
+
+        /* Onglets catégories */
+        .tabs {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: var(--sp-3);
+            flex-wrap: wrap;
+            margin-bottom: var(--sp-7);
+        }
+
+        .tabs__item {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: var(--sp-2) var(--sp-4);
+            border-radius: 99px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: var(--clr-light);
+            cursor: none;
+            transition: all var(--dur-fast) var(--ease-out);
+            opacity: 0.6;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Underline au survol des tabs */
+        .tabs__item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--grad-primary);
+            opacity: 0;
+            transition: opacity var(--dur-fast);
+        }
+
+        .tabs__item:hover {
+            opacity: 0.9;
+        }
+
+        .tabs__item:hover::before {
+            opacity: 0.15;
+        }
+
+        .tabs__item[aria-selected="true"] {
+            background: var(--grad-primary);
+            color: var(--clr-bg);
+            border-color: transparent;
+            opacity: 1;
+            font-weight: 700;
+        }
+
+        .tabs__item[aria-selected="true"]::before {
+            display: none;
+        }
+
+        /* Grille de cartes projets */
+        .cards-grid {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--grid-gap);
+        }
+
+        /* Carte projet — glassmorphisme */
+        .card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: var(--glass-blur);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: transform var(--dur-mid) var(--ease-spring),
+                box-shadow var(--dur-mid) var(--ease-out);
+            cursor: none;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(255, 62, 165, 0.2);
+        }
+
+        /* Coin brillant glassmorphisme */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        }
+
+        /* Haut de carte - placeholder visuel coloré */
+        .card__visual {
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Fond animé selon catégorie avec data-attr */
+        .card[data-category="logos"] .card__visual {
+            background: linear-gradient(135deg, rgba(255, 107, 43, 0.3), rgba(155, 93, 229, 0.2));
+        }
+
+        .card[data-category="reseaux"] .card__visual {
+            background: linear-gradient(135deg, rgba(255, 62, 165, 0.3), rgba(255, 107, 43, 0.2));
+        }
+
+        .card[data-category="sites"] .card__visual {
+            background: linear-gradient(135deg, rgba(155, 93, 229, 0.3), rgba(0, 255, 127, 0.15));
+        }
+
+        .card[data-category="maquettes"] .card__visual {
+            background: linear-gradient(135deg, rgba(0, 255, 127, 0.2), rgba(255, 62, 165, 0.2));
+        }
+
+        .card[data-category="illustrations-2d"] .card__visual {
+            background: linear-gradient(135deg, rgba(255, 255, 0, 0.2), rgba(255, 107, 43, 0.2));
+        }
+
+        .card[data-category="illustrations-3d"] .card__visual {
+            background: linear-gradient(135deg, rgba(155, 93, 229, 0.3), rgba(255, 255, 0, 0.15));
+        }
+
+        /* Icône centrale de la card */
+        .card__icon {
+            font-size: 3rem;
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 0 12px currentColor);
+            transition: transform var(--dur-mid) var(--ease-spring);
+        }
+
+        .card:hover .card__icon {
+            transform: scale(1.2) rotate(8deg);
+        }
+
+        /* Motif de points en fond du visual */
+        .card__visual::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .card__body {
+            padding: var(--sp-5);
+        }
+
+        .card__category {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--clr-pink);
+            margin-bottom: var(--sp-2);
+        }
+
+        .card__title {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--sp-3);
+        }
+
+        .card__desc {
+            font-size: 0.85rem;
+            color: rgba(245, 240, 255, 0.6);
+            margin-bottom: var(--sp-4);
+            line-height: 1.5;
+        }
+
+        /* Tags techno/outil */
+        .card__tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--sp-2);
+        }
+
+        .card__tag {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            padding: 3px var(--sp-3);
+            border-radius: 99px;
+            letter-spacing: 0.05em;
+        }
+
+        /* Couleur des tags selon type */
+        .card__tag[data-type="tech"] {
+            background: rgba(0, 255, 127, 0.1);
+            border: 1px solid rgba(0, 255, 127, 0.3);
+            color: var(--clr-green);
+        }
+
+        .card__tag[data-type="design"] {
+            background: rgba(255, 107, 43, 0.1);
+            border: 1px solid rgba(255, 107, 43, 0.3);
+            color: var(--clr-orange);
+        }
+
+        .card__tag[data-type="tool"] {
+            background: rgba(155, 93, 229, 0.1);
+            border: 1px solid rgba(155, 93, 229, 0.3);
+            color: var(--clr-violet);
+        }
+
+        /* Cartes cachées selon filtre tab */
+        .card[hidden] {
+            display: none;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+       SECTION À PROPOS
+    ═══════════════════════════════════════════════════════════════ */
+        .about__content {
+            grid-column: 1 / 7;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: var(--sp-6);
+        }
+
+        .about__intro {
+            font-size: 1.1rem;
+            font-weight: 300;
+            font-style: italic;
+            color: rgba(245, 240, 255, 0.75);
+            line-height: 1.8;
+        }
+
+        .about__highlight {
+            color: var(--clr-pink);
+            font-style: normal;
+            font-weight: 400;
+        }
+
+        /* Stats inline */
+        .about__stats {
+            display: flex;
+            gap: var(--sp-7);
+        }
+
+        .about__stat {
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-1);
+        }
+
+        .about__stat-num {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            background: var(--grad-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about__stat-label {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba(245, 240, 255, 0.5);
+        }
+
+        /* Skills (liste de compétences) */
+        .about__skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--sp-2);
+        }
+
+        .about__skill {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            padding: var(--sp-2) var(--sp-4);
+            border-radius: 99px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: var(--clr-light);
+            letter-spacing: 0.05em;
+            transition: all var(--dur-fast) var(--ease-out);
+        }
+
+        .about__skill:hover {
+            border-color: var(--clr-orange);
+            color: var(--clr-orange);
+            background: rgba(255, 107, 43, 0.08);
+            transform: translateY(-2px);
+        }
+
+        /* Carte visuelle about (droite) */
+        .about__card {
+            grid-column: 8 / 13;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: var(--glass-blur);
+            border-radius: var(--radius-lg);
+            padding: var(--sp-7);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: var(--sp-5);
+            min-height: 400px;
+        }
+
+        /* Orbe décoratif dans la carte about */
+        .about__card::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 62, 165, 0.15), transparent 70%);
+            top: -80px;
+            right: -80px;
+        }
+
+        .about__card::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 107, 43, 0.15), transparent 70%);
+            bottom: -60px;
+            left: -60px;
+        }
+
+        /* Avatar placeholder */
+        .about__avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--grad-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 0 40px rgba(255, 107, 43, 0.3);
+        }
+
+        .about__avatar::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: var(--grad-glow);
+            z-index: -1;
+            animation: avatarGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes avatarGlow {
+
+            0%,
+            100% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+
+        .about__name {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about__role {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--clr-violet);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+       SECTION CONTACT
+    ═══════════════════════════════════════════════════════════════ */
+        .contact__wrap {
+            grid-column: 2 / 12;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: var(--glass-blur);
+            border-radius: var(--radius-xl);
+            padding: var(--sp-8) var(--sp-9);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Halo derrière le formulaire */
+        .contact__wrap::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse, rgba(255, 62, 165, 0.12), transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .contact__tagline {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--sp-3);
+        }
+
+        .contact__sub {
+            font-size: 0.9rem;
+            color: rgba(245, 240, 255, 0.55);
+            margin-bottom: var(--sp-7);
+        }
+
+        /* Formulaire */
+        .form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--sp-4);
+            max-width: 700px;
+            margin-inline: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form__field {
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-2);
+            text-align: left;
+        }
+
+        .form__field:has(textarea),
+        .form__field:last-of-type:not(:has(textarea)) {
+            grid-column: 1 / -1;
+        }
+
+        .form__label {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--clr-violet);
+        }
+
+        /* Input et textarea partagent les styles via sélecteur composé */
+        .form__field :is(input, textarea) {
+            background: rgba(13, 10, 26, 0.6);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            padding: var(--sp-3) var(--sp-4);
+            color: var(--clr-light);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+            width: 100%;
+            resize: none;
+        }
+
+        .form__field :is(input, textarea):focus {
+            border-color: var(--clr-pink);
+            box-shadow: 0 0 0 3px rgba(255, 62, 165, 0.15);
+        }
+
+        textarea {
+            min-height: 130px;
+        }
+
+        /* Bouton submit centré */
+        .form__submit {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: center;
+            margin-top: var(--sp-3);
+        }
+
+        /* Réseaux sociaux */
+        .contact__socials {
+            display: flex;
+            justify-content: center;
+            gap: var(--sp-4);
+            margin-top: var(--sp-7);
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact__social-link {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all var(--dur-fast) var(--ease-spring);
+        }
+
+        .contact__social-link:hover {
+            background: var(--grad-primary);
+            border-color: transparent;
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(255, 107, 43, 0.3);
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════════════════════ */
+        .footer {
+            position: relative;
+            z-index: 1;
+            padding: var(--sp-7) var(--grid-margin);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer__copy {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: rgba(245, 240, 255, 0.3);
+            letter-spacing: 0.05em;
+        }
+
+        .footer__accent {
+            background: var(--grad-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+       ANIMATIONS scroll-reveal générique
+    ═══════════════════════════════════════════════════════════════ */
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity var(--dur-slow) var(--ease-out),
+                transform var(--dur-slow) var(--ease-out);
+        }
+
+        [data-reveal].is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Délais en cascade pour enfants */
+        [data-reveal]:nth-child(2) {
+            transition-delay: 0.1s;
+        }
+
+        [data-reveal]:nth-child(3) {
+            transition-delay: 0.2s;
+        }
+
+        [data-reveal]:nth-child(4) {
+            transition-delay: 0.3s;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+       RESPONSIVE — SMARTPHONE VERTICAL (≤ 640px)
+    ═══════════════════════════════════════════════════════════════ */
+        @media (max-width: 640px) {
+            :root {
+                --grid-gap: 16px;
+                --grid-margin: 16px;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .hero__inner {
+                padding-top: 40px;
+            }
+
+            .hero__text {
+                grid-column: 1 / -1;
+            }
+
+            .hero__visual {
+                grid-column: 1 / -1;
+                min-height: 280px;
+            }
+
+            .hero__globe {
+                width: 220px;
+                height: 220px;
+            }
+
+            .hero__planet:is(:nth-child(2), :nth-child(3), :nth-child(4)) {
+                display: none;
+            }
+
+            .about__content {
+                grid-column: 1 / -1;
+            }
+
+            .about__card {
+                grid-column: 1 / -1;
+                min-height: auto;
+            }
+
+            .about__stats {
+                gap: var(--sp-5);
+            }
+
+            .contact__wrap {
+                grid-column: 1 / -1;
+                padding: var(--sp-6);
+            }
+
+            .form {
+                grid-template-columns: 1fr;
+            }
+
+            .form__field:has(textarea) {
+                grid-column: 1;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section__header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--sp-2);
+            }
+
+            .section__header::after {
+                display: none;
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+       TABLET / SMARTPHONE HORIZONTAL (641px – 1024px)
+    ═══════════════════════════════════════════════════════════════ */
+        @media (min-width: 641px) and (max-width: 1024px) {
+            :root {
+                --grid-gap: 20px;
+                --grid-margin: 24px;
+            }
+
+            .nav {
+                max-width: 700px;
+            }
+
+            .hero__text {
+                grid-column: 1 / 8;
+            }
+
+            .hero__visual {
+                grid-column: 8 / 13;
+            }
+
+            .hero__globe {
+                width: 250px;
+                height: 250px;
+            }
+
+            .about__content {
+                grid-column: 1 / 7;
+            }
+
+            .about__card {
+                grid-column: 7 / 13;
+            }
+
+            .contact__wrap {
+                grid-column: 1 / -1;
+                padding: var(--sp-7) var(--sp-7);
+            }
+
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+       ÉCRANS LARGES (≥ 1440px)
+    ═══════════════════════════════════════════════════════════════ */
+        @media (min-width: 1440px) {
+            :root {
+                --grid-margin: 64px;
+                --grid-gap: 32px;
+            }
+
+            .hero__title {
+                font-size: 8rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+       EFFET NOISE OVERLAY (ambiance galaxy)
+    ═══════════════════════════════════════════════════════════════ */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.03;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+       SCROLL PROGRESS BAR
+    ═══════════════════════════════════════════════════════════════ */
+        .scroll-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: var(--grad-primary);
+            z-index: 200;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══ CURSOR ÉTOILE ═══ -->
+    <div class="cursor" id="cursor" aria-hidden="true">
+        <div class="cursor__star"></div>
+    </div>
+
+    <!-- ═══ GALAXY CANVAS ═══ -->
+    <canvas id="galaxy-canvas" aria-hidden="true"></canvas>
+
+    <!-- ═══ SCROLL PROGRESS ═══ -->
+    <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
+
+    <!-- ═══════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════ -->
+    <nav class="nav" aria-label="Navigation principale">
+        <a href="#hero" class="nav__logo">★ Studio</a>
+        <ul class="nav__links" role="list">
+            <li><a href="#creations">Créations</a></li>
+            <li><a href="#about">À propos</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- ═══════════════════════════════
+       HERO
+  ═══════════════════════════════ -->
+    <section class="hero section" id="hero" aria-label="Introduction">
+        <div class="container">
+            <div class="hero__inner grid">
+
+                <div class="hero__text">
+                    <div class="hero__badge">Disponible pour des projets</div>
+
+                    <h1 class="hero__title">
+                        <span data-outline>Design</span>
+                        <span data-gradient>Créatif</span>
+                    </h1>
+
+                    <p class="hero__sub">
+                        Je transforme tes idées en expériences visuelles qui marquent les esprits — identités,
+                        interfaces, mondes digitaux.
+                    </p>
+
+                    <div class="hero__cta">
+                        <a href="#creations" class="btn--primary">Voir mes créations</a>
+                        <a href="#contact" class="btn--outline">Me contacter</a>
+                    </div>
+                </div>
+
+                <div class="hero__visual">
+                    <div class="hero__globe">
+                        <div class="hero__globe-text">UX · UI<br>DESIGN<br>BRANDING</div>
+                    </div>
+                    <div class="hero__planet" aria-hidden="true"></div>
+                    <div class="hero__planet" aria-hidden="true"></div>
+                    <div class="hero__planet" aria-hidden="true"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════
+       CRÉATIONS
+  ═══════════════════════════════ -->
+    <section class="section" id="creations" aria-label="Mes créations">
+        <div class="container">
+            <div class="grid">
+
+                <header class="section__header">
+                    <span class="section__label">02 / Portfolio</span>
+                    <h2 class="section__title">Mes <span data-highlight>Créations</span></h2>
+                </header>
+
+                <!-- Onglets filtre -->
+                <div class="tabs" role="tablist" aria-label="Filtrer par catégorie">
+                    <button class="tabs__item" role="tab" aria-selected="true" data-filter="all">Tout voir</button>
+                    <button class="tabs__item" role="tab" aria-selected="false" data-filter="logos">Logos</button>
+                    <button class="tabs__item" role="tab" aria-selected="false" data-filter="reseaux">Réseaux
+                        sociaux</button>
+                    <button class="tabs__item" role="tab" aria-selected="false" data-filter="sites">Sites web</button>
+                    <button class="tabs__item" role="tab" aria-selected="false"
+                        data-filter="maquettes">Maquettes</button>
+                    <button class="tabs__item" role="tab" aria-selected="false"
+                        data-filter="illustrations-2d">Illustrations 2D</button>
+                    <button class="tabs__item" role="tab" aria-selected="false"
+                        data-filter="illustrations-3d">Illustrations 3D</button>
+                </div>
+
+                <!-- Grille de projets -->
+                <div class="cards-grid" id="cardsGrid">
+
+                    <!-- LOGOS -->
+                    <article class="card" data-category="logos" data-reveal>
+                        <div class="card__visual"><span class="card__icon">✦</span></div>
+                        <div class="card__body">
+                            <p class="card__category">Logos</p>
+                            <h3 class="card__title">Brand Identity — Lunora</h3>
+                            <p class="card__desc">Identité visuelle complète pour une marque de cosmétique bio
+                                minimaliste.</p>
+                            <div class="card__tags">
+                                <span class="card__tag" data-type="tool">Illustrator</span>
+                                <span class="card__tag" data-type="design">Vectoriel</span>
+                                <span class="card__tag" data-type="design">Typographie</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-category="logos" data-reveal>
+                        <div class="card__visual"><span class="card__icon">◈</span></div>
+                        <div class="card__body">
+                            <p class="card__category">Logos</p>
+                            <h3 class="card__title">Wordmark — Vextra</h3>
+                            <p class="card__desc">Logotype tech avec géométrie modulaire et palette électrique.</p>
+                            <div class="card__tags">
+                                <span class="card__tag" data-type="tool">Figma</span>
+                                <span class="card__tag" data-type="design">Géométrique</span>
+                                <span class="card__tag" data-type="tool">Illustrator</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- RÉSEAUX SOCIAUX -->
+                    <article class="card" data-category="reseaux" data-reveal>
+                        <div class="card__visual"><span class="card__icon">◎</span></div>
+                        <div class="card__body">
+                            <p class="card__category">Réseaux sociaux</p>
+                            <h3 class="card__title">Feed Instagram — Café Nova</h3>
+                            <p class="card__desc">Templates cohérents stories & posts avec direction artistique chaude.
+                            </p>
+                            <div class="card__tags">
+                                <span class="card__tag" data-type="tool">Canva Pro</span>
+                                <span class="card__tag" data-type="design">Photography edit</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-category="reseaux" data-reveal>
+                        <div class="card__visual"><span class="card__icon">⊛</span></div>
+                        <div class="card__body">
+                            <p class="card__category">Réseaux sociaux</p>
+                            <h3 class="card__title">LinkedIn Strategy — TechBox</h3>
+                            <p class="card__desc">Kit graphique B2B pour startup SaaS, infographies et carousels.</p>
+                            <div class="card__tags">
+                                <span class="card__tag" data-type="tool">Figma</span>
+                                <span class="card__tag" data-type="design">Infographie</span>
+                                <span class="card__tag" data-type="tool">Photoshop</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- SITES WEB -->
+                    <article class="card" data-category="sites" data-reveal>
+                        <div class="card__visual"><span class="card__icon">⟡</span></div>
+                        <div class="card__body">
+                            <p class="card__category">Sites web</p>
+                            <h3 class="card__title">Portfolio — Dev Fullstack</h3>
+                            <p class="card__desc">Site one-page avec animations GSAP, mode sombre/clair et 3D CSS.</p>
+                            <div class="card__tags">
+                                <span class="card__tag" data-type="tech">HTML/CSS</span>
+                                <span class="card__tag" data-type="tech">JavaScript</span>
+                                <span class="card__tag" data-type="tech">GSAP</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-category="sites" data-reveal>
+                        <div class="card__visual"><span class="card__icon">❋</span></div>
+                        <div class="card__body">
+                            <p class="card__category">Sites web</p>
+                            <h3 class="card__title">E-commerce — Bloom Atelier</h3>
+                            <p class="card__desc">Boutique florale avec filtres dynamiques, panier et checkout custom.
+                            </p>
+                            <div class="card__tags">
+                                <span class="card__tag" data-type="tech">React</span>
+                                <span class="card__tag" data-type="tech">Tailwind</span>
+                                <span class="card__tag" data-type="tech">Stripe</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- MAQUETTES -->
+                    <article class="card" data-category="maquettes" data-reveal>
+                        <div class="card__visual"><span class="card__icon">▣</span></div>
+                        <div class="card__body">
+                            <p class="card__category">Maquettes</p>
+                            <h3 class="card__title">App Mobile — Pulse Fitness</h3>
+                            <p class="card__desc">Prototype haute fidélité d'une app de suivi sportif avec design
+                                system.</p>
+                            <div class="card__tags">
+                                <span class="card__tag" data-type="tool">Figma</span>
+                                <span class="card__tag" data-type="design">UI Kit</span>
+                                <span class="card__tag" data-type="design">Prototype</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-category="maquettes" data-reveal>
+                        <div class="card__visual"><span class="card__icon">⬡</span></div>
+                        <div class="card__body">
+                            <p class="card__category">Maquettes</p>
+                            <h3 class="card__title">Dashboard SaaS — Nexus</h3>
+                            <p class="card__desc">Interface analytique complexe avec dark mode, charts et navigation.
+                            </p>
+                            <div class="card__tags">
+                                <span class="card__tag" data-type="tool">Figma</span>
+                                <span class="card__tag" data-type="tool">FigJam</span>
+                                <span class="card__tag" data-type="design">Design System</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- ILLUSTRATIONS 2D -->
+                    <article class="card" data-category="illustrations-2d" data-reveal>
+                        <div class="card__visual"><span class="card__icon">🌸</span></div>
+                        <div class="card__body">
+                            <p class="card__category">Illustrations 2D</p>
+                            <h3 class="card__title">Série — Botanical Dreams</h3>
+                            <p class="card__desc">Collection de 12 illustrations botaniques en flat design avec textures
+                                grain.</p>
+                            <div class="card__tags">
+                                <span class="card__tag" data-type="tool">Procreate</span>
+                                <span class="card__tag" data-type="design">Flat Design</span>
+                                <span class="card__tag" data-type="design">Texture</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-category="illustrations-2d" data-reveal>
+                        <div class="card__visual"><span class="card__icon">✶</span></div>
+                        <div class="card__body">
+                            <p class="card__category">Illustrations 2D</p>
+                            <h3 class="card__title">Affiches — Nuit Électronique</h3>
+                            <p class="card__desc">Série d'affiches événementielles style cyberpunk avec typographie
+                                expressive.</p>
+                            <div class="card__tags">
+                                <span class="card__tag" data-type="tool">Illustrator</span>
+                                <span class="card__tag" data-type="tool">Photoshop</span>
+                                <span class="card__tag" data-type="design">Editorial</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- ILLUSTRATIONS 3D -->
+                    <article class="card" data-category="illustrations-3d" data-reveal>
+                        <div class="card__visual"><span class="card__icon">⬩</span></div>
+                        <div class="card__body">
+                            <p class="card__category">Illustrations 3D</p>
+                            <h3 class="card__title">Render — Crystal Objects</h3>
+                            <p class="card__desc">Série de visuels 3D cristallins pour une marque lifestyle luxe.</p>
+                            <div class="card__tags">
+                                <span class="card__tag" data-type="tool">Blender</span>
+                                <span class="card__tag" data-type="design">Render Cycles</span>
+                                <span class="card__tag" data-type="tool">Photoshop</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-category="illustrations-3d" data-reveal>
+                        <div class="card__visual"><span class="card__icon">◆</span></div>
+                        <div class="card__body">
+                            <p class="card__category">Illustrations 3D</p>
+                            <h3 class="card__title">Scene — Space Station</h3>
+                            <p class="card__desc">Illustration 3D ambiancée pour une couverture de magazine tech/SF.</p>
+                            <div class="card__tags">
+                                <span class="card__tag" data-type="tool">Blender</span>
+                                <span class="card__tag" data-type="tool">Substance</span>
+                                <span class="card__tag" data-type="design">Motion</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div><!-- /cards-grid -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════
+       À PROPOS
+  ═══════════════════════════════ -->
+    <section class="section" id="about" aria-label="À propos de moi">
+        <div class="container">
+            <div class="grid">
+
+                <header class="section__header">
+                    <span class="section__label">03 / À propos</span>
+                    <h2 class="section__title">Qui <span data-highlight>suis-je ?</span></h2>
+                </header>
+
+                <div class="about__content" data-reveal>
+                    <p class="about__intro">
+                        Designer créatif & développeur front-end passionné par l'intersection entre l'<span
+                            class="about__highlight">art</span>, la <span class="about__highlight">technologie</span> et
+                        les émotions humaines. Je crée des expériences visuelles qui ne ressemblent à rien d'autre.
+                    </p>
+
+                    <div class="about__stats">
+                        <div class="about__stat">
+                            <span class="about__stat-num">5+</span>
+                            <span class="about__stat-label">Années d'exp.</span>
+                        </div>
+                        <div class="about__stat">
+                            <span class="about__stat-num">80+</span>
+                            <span class="about__stat-label">Projets livrés</span>
+                        </div>
+                        <div class="about__stat">
+                            <span class="about__stat-num">30+</span>
+                            <span class="about__stat-label">Clients heureux</span>
+                        </div>
+                    </div>
+
+                    <div class="about__skills" aria-label="Compétences">
+                        <span class="about__skill">UI / UX Design</span>
+                        <span class="about__skill">Branding</span>
+                        <span class="about__skill">Motion Design</span>
+                        <span class="about__skill">HTML / CSS / JS</span>
+                        <span class="about__skill">React</span>
+                        <span class="about__skill">Figma</span>
+                        <span class="about__skill">Blender</span>
+                        <span class="about__skill">Illustrator</span>
+                        <span class="about__skill">Photoshop</span>
+                        <span class="about__skill">Procreate</span>
+                    </div>
+
+                    <a href="#contact" class="btn--primary" style="width:fit-content">Travaillons ensemble →</a>
+                </div>
+
+                <div class="about__card" data-reveal>
+                    <div class="about__avatar" aria-label="Avatar">✦</div>
+                    <p class="about__name">Alexia Moreau</p>
+                    <p class="about__role">Creative Designer & Dev</p>
+                    <p
+                        style="font-size:0.85rem; color:rgba(245,240,255,0.5); text-align:center; max-width:240px; position:relative; z-index:1; font-style:italic;">
+                        "Je ne fais pas que du design. Je crée des univers."
+                    </p>
+                    <div style="display:flex; gap: 8px; position:relative; z-index:1;">
+                        <span
+                            style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--clr-orange); background: rgba(255,107,43,0.1); border: 1px solid rgba(255,107,43,0.3); padding: 3px 12px; border-radius: 99px;">Paris,
+                            FR</span>
+                        <span
+                            style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--clr-green); background: rgba(0,255,127,0.1); border: 1px solid rgba(0,255,127,0.3); padding: 3px 12px; border-radius: 99px;">Open
+                            to work</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════
+       CONTACT
+  ═══════════════════════════════ -->
+    <section class="section" id="contact" aria-label="Me contacter">
+        <div class="container">
+            <div class="grid">
+
+                <header class="section__header">
+                    <span class="section__label">04 / Contact</span>
+                    <h2 class="section__title">Dis-moi <span data-highlight>tout</span></h2>
+                </header>
+
+                <div class="contact__wrap" data-reveal>
+                    <h3 class="contact__tagline">On crée quelque chose d'incroyable ?</h3>
+                    <p class="contact__sub">Dis-moi ton projet, tes rêves, tes délires. Je réponds sous 48h.</p>
+
+                    <form class="form" action="#" aria-label="Formulaire de contact" novalidate>
+
+                        <div class="form__field">
+                            <label class="form__label" for="name">Nom</label>
+                            <input type="text" id="name" name="name" placeholder="Luna Vega" autocomplete="name" />
+                        </div>
+
+                        <div class="form__field">
+                            <label class="form__label" for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="luna@studio.io"
+                                autocomplete="email" />
+                        </div>
+
+                        <div class="form__field">
+                            <label class="form__label" for="subject">Sujet</label>
+                            <input type="text" id="subject" name="subject"
+                                placeholder="Identité visuelle pour ma marque" />
+                        </div>
+
+                        <div class="form__field">
+                            <label class="form__label" for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Raconte-moi ton projet…"></textarea>
+                        </div>
+
+                        <div class="form__submit">
+                            <button type="submit" class="btn--primary">Envoyer le message ✦</button>
+                        </div>
+
+                    </form>
+
+                    <!-- Réseaux sociaux -->
+                    <div class="contact__socials" aria-label="Réseaux sociaux">
+                        <a href="#" class="contact__social-link" aria-label="Instagram">📸</a>
+                        <a href="#" class="contact__social-link" aria-label="Behance">🅱</a>
+                        <a href="#" class="contact__social-link" aria-label="LinkedIn">💼</a>
+                        <a href="#" class="contact__social-link" aria-label="Dribbble">🏀</a>
+                        <a href="#" class="contact__social-link" aria-label="GitHub">🐙</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════
+       FOOTER
+  ═══════════════════════════════ -->
+    <footer class="footer" aria-label="Pied de page">
+        <p class="footer__copy">© 2025 Studio <span class="footer__accent">★</span> Alexia Moreau — Tous droits réservés
+        </p>
+        <p class="footer__copy">Fait avec <span class="footer__accent">✦</span> passion à Paris</p>
+    </footer>
+
+    <!-- ═══════════════════════════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════════════════════════════ -->
+    <script>
+        /*
+        ╔═══════════════════════════════════════════════════════════╗
+        ║  PORTFOLIO JS — organisé en modules fonctionnels          ║
+        ║  1. Curseur étoile personnalisé                           ║
+        ║  2. Canvas galaxy / étoiles                               ║
+        ║  3. Scroll reveal (IntersectionObserver)                  ║
+        ║  4. Barre de progression au scroll                        ║
+        ║  5. Filtre onglets créations                              ║
+        ║  6. Parallaxe légère hero                                 ║
+        ╚═══════════════════════════════════════════════════════════╝
+        */
+
+        /* ─── 1. CURSEUR ÉTOILE PERSONNALISÉ ─────────────────────── */
+        (function initCursor() {
+            const cursor = document.getElementById('cursor');
+            let mouseX = -100, mouseY = -100; // position hors écran au départ
+            let curX = -100, curY = -100;     // position interpolée (smooth)
+
+            // Mise à jour de la position cible sur mousemove
+            document.addEventListener('mousemove', e => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+
+            // Interpolation douce (lerp) pour un suivi fluide
+            function lerpCursor() {
+                curX += (mouseX - curX) * 0.18;
+                curY += (mouseY - curY) * 0.18;
+                cursor.style.transform = `translate(${curX}px, ${curY}px) translate(-50%, -50%)`;
+                requestAnimationFrame(lerpCursor);
+            }
+            lerpCursor();
+
+            // Agrandissement sur les éléments interactifs
+            const interactiveSelectors = 'a, button, [class*="tabs__item"], .card, .about__skill';
+            document.querySelectorAll(interactiveSelectors).forEach(el => {
+                el.addEventListener('mouseenter', () => cursor.classList.add('cursor--hover'));
+                el.addEventListener('mouseleave', () => cursor.classList.remove('cursor--hover'));
+            });
+        })();
+
+
+        /* ─── 2. CANVAS GALAXY / ÉTOILES ─────────────────────────── */
+        (function initGalaxy() {
+            const canvas = document.getElementById('galaxy-canvas');
+            const ctx = canvas.getContext('2d');
+
+            let W, H, stars = [];
+            const STAR_COUNT = 200; // Nombre d'étoiles
+
+            // Redimensionnement du canvas
+            function resize() {
+                W = canvas.width = window.innerWidth;
+                H = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', () => { resize(); createStars(); });
+            resize();
+
+            // Création des étoiles avec paramètres aléatoires
+            function createStars() {
+                stars = [];
+                for (let i = 0; i < STAR_COUNT; i++) {
+                    stars.push({
+                        x: Math.random() * W,
+                        y: Math.random() * H,
+                        r: Math.random() * 1.5 + 0.3,      // rayon
+                        opacity: Math.random() * 0.7 + 0.1,       // opacité de base
+                        speed: Math.random() * 0.3 + 0.05,       // vitesse de scintillement
+                        phase: Math.random() * Math.PI * 2,      // décalage de phase
+                        // couleur — orange, rose, violet ou blanc
+                        color: ['#FF6B2B', '#FF3EA5', '#9B5DE5', '#F5F0FF', '#00FF7F'][Math.floor(Math.random() * 5)]
+                    });
+                }
+            }
+            createStars();
+
+            // Quelques nébuleuses (taches floues)
+            const nebulae = [
+                { x: 0.2, y: 0.3, r: 300, colors: ['rgba(255,107,43,0.06)', 'transparent'] },
+                { x: 0.75, y: 0.6, r: 350, colors: ['rgba(255,62,165,0.05)', 'transparent'] },
+                { x: 0.5, y: 0.85, r: 280, colors: ['rgba(155,93,229,0.06)', 'transparent'] },
+            ];
+
+            // Boucle d'animation
+            let t = 0;
+            function draw() {
+                ctx.clearRect(0, 0, W, H);
+
+                // Fond dégradé radial profond
+                const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.3, 0, W * 0.5, H * 0.3, W * 0.8);
+                bgGrad.addColorStop(0, 'rgba(20,12,40,1)');
+                bgGrad.addColorStop(1, 'rgba(8,6,18,1)');
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, W, H);
+
+                // Nébuleuses
+                nebulae.forEach(n => {
+                    const grad = ctx.createRadialGradient(n.x * W, n.y * H, 0, n.x * W, n.y * H, n.r);
+                    grad.addColorStop(0, n.colors[0]);
+                    grad.addColorStop(1, n.colors[1]);
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(n.x * W, n.y * H, n.r, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                // Étoiles scintillantes
+                stars.forEach(s => {
+                    const twinkle = Math.sin(t * s.speed + s.phase) * 0.4 + 0.6;
+                    ctx.globalAlpha = s.opacity * twinkle;
+                    ctx.fillStyle = s.color;
+                    ctx.shadowColor = s.color;
+                    ctx.shadowBlur = s.r * 3;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                });
+
+                ctx.globalAlpha = 1;
+                t += 0.02;
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+
+
+        /* ─── 3. SCROLL REVEAL (IntersectionObserver) ─────────────── */
+        (function initReveal() {
+            // Observe tous les éléments avec data-reveal
+            const observer = new IntersectionObserver(
+                entries => entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('is-visible');
+                        observer.unobserve(e.target); // Déclenche une seule fois
+                    }
+                }),
+                { threshold: 0.15 } // Se déclenche quand 15% est visible
+            );
+
+            document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+        })();
+
+
+        /* ─── 4. BARRE DE PROGRESSION AU SCROLL ─────────────────── */
+        (function initScrollBar() {
+            const bar = document.getElementById('scrollBar');
+
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = (scrollTop / docHeight) * 100;
+                bar.style.width = `${Math.min(progress, 100)}%`;
+            }, { passive: true });
+        })();
+
+
+        /* ─── 5. FILTRE ONGLETS CRÉATIONS ────────────────────────── */
+        (function initTabs() {
+            const tabs = document.querySelectorAll('.tabs__item');
+            const cards = document.querySelectorAll('.card[data-category]');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const filter = tab.dataset.filter; // valeur du filtre (catégorie ou 'all')
+
+                    // Mise à jour aria-selected
+                    tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+                    tab.setAttribute('aria-selected', 'true');
+
+                    // Afficher/masquer les cartes avec animation
+                    cards.forEach(card => {
+                        const match = filter === 'all' || card.dataset.category === filter;
+
+                        if (match) {
+                            card.removeAttribute('hidden');
+                            // Petit rebond d'apparition
+                            card.style.animation = 'none';
+                            card.offsetHeight; // force reflow
+                            card.style.animation = 'fadeSlideUp 0.4s cubic-bezier(0.22,1,0.36,1) both';
+                        } else {
+                            card.setAttribute('hidden', '');
+                        }
+                    });
+                });
+            });
+        })();
+
+
+        /* ─── 6. PARALLAXE LÉGÈRE SUR LE HERO ───────────────────── */
+        (function initParallax() {
+            const globe = document.querySelector('.hero__globe');
+            if (!globe) return;
+
+            document.addEventListener('mousemove', e => {
+                // Calcul du déplacement en % de la fenêtre centré sur 0
+                const dx = (e.clientX / window.innerWidth - 0.5) * 20;
+                const dy = (e.clientY / window.innerHeight - 0.5) * 20;
+                // Déplacement doux inversé (globe bouge légèrement dans la direction opposée)
+                globe.style.transform = `translate(${dx * -0.5}px, ${dy * -0.5}px)`;
+            });
+        })();
+
+
+        /* ─── SOUMISSION FORMULAIRE (feedback simple) ─────────────── */
+        (function initForm() {
+            const form = document.querySelector('.form');
+            if (!form) return;
+
+            form.addEventListener('submit', e => {
+                e.preventDefault();
+                const btn = form.querySelector('[type="submit"]');
+                btn.textContent = 'Message envoyé ✓';
+                btn.style.background = 'linear-gradient(135deg, #00FF7F, #FFFF00)';
+                btn.style.color = '#0D0A1A';
+                // Réinitialise après 3 secondes
+                setTimeout(() => {
+                    btn.textContent = 'Envoyer le message ✦';
+                    btn.style.background = '';
+                    btn.style.color = '';
+                    form.reset();
+                }, 3000);
+            });
+        })();
+    </script>
+
+</body>
+
+</html>
